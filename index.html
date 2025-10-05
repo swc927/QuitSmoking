@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quit Smoking by SWC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="bg">
+    <div class="bg_blur"></div>
+  </div>
+
+  <header class="site_header">
+    <h1 class="title">Quit Smoking <span class="by">by SWC</span></h1>
+    <nav class="tabs" role="tablist" aria-label="Main sections">
+      <button class="tab current" data-tab="dashboard" aria-selected="true">Dashboard</button>
+      <button class="tab" data-tab="crave">Crave help</button>
+      <button class="tab" data-tab="journal">Journal</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard" class="panel visible" role="tabpanel" aria-labelledby="tab-dashboard">
+      <div class="grid">
+        <div class="card glow">
+          <h2>Smoke free time</h2>
+          <p class="big" id="timeSinceQuit">Set your quit date in Settings</p>
+        </div>
+        <div class="card glow">
+          <h2>Money saved</h2>
+          <p class="big" id="moneySaved">S$ 0</p>
+          <p class="mini">Based on your settings</p>
+        </div>
+        <div class="card glow">
+          <h2>Cigarettes not smoked</h2>
+          <p class="big" id="cigsNotSmoked">0</p>
+        </div>
+        <div class="card glow">
+          <h2>Current streak</h2>
+          <p class="big" id="streakDays">0 days</p>
+          <div class="progress">
+            <div id="streakProgress" class="progress_fill"></div>
+          </div>
+          <p class="mini">Next badge at 7 days</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnCrave" class="btn primary">Crave now</button>
+        <button id="btnCheckIn" class="btn secondary">Daily check in</button>
+        <button id="btnSlip" class="btn danger">I slipped</button>
+      </div>
+
+      <section class="card glow">
+        <h2>Milestones</h2>
+        <ul id="milestones" class="milestones"></ul>
+      </section>
+
+      <section class="card glow badges">
+        <h2>Badges</h2>
+        <div id="badges" class="badge_wrap"></div>
+      </section>
+    </section>
+
+    <!-- Crave help -->
+    <section id="crave" class="panel" role="tabpanel">
+      <div class="card glow split">
+        <div class="left">
+          <h2>Breathe with me</h2>
+          <div class="breath_wrap">
+            <div id="breathCircle" class="breath_circle" aria-live="polite">Ready</div>
+          </div>
+          <div class="controls">
+            <button id="startBreath" class="btn primary">Start 5 minute cycle</button>
+            <button id="stopBreath" class="btn">Stop</button>
+          </div>
+          <p class="mini">Cravings often peak within a few minutes. Ride the wave, then it fades.</p>
+        </div>
+        <div class="right">
+          <h2>Do this now</h2>
+          <ol id="craveSteps" class="steps">
+            <!-- filled by JS -->
+          </ol>
+          <textarea id="craveNote" class="input" placeholder="What triggered the craving, what did you try"></textarea>
+          <button id="logCrave" class="btn secondary">Log craving</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journal -->
+    <section id="journal" class="panel" role="tabpanel">
+      <div class="card glow">
+        <h2>Daily log</h2>
+        <form id="checkinForm" class="form_row">
+          <label class="toggle">
+            <input type="checkbox" id="wasSmokeFree">
+            <span>Smoke free today</span>
+          </label>
+          <input id="mood" class="input" placeholder="Mood today">
+          <input id="trigger" class="input" placeholder="Triggers">
+          <button class="btn primary">Save</button>
+        </form>
+        <div id="entries" class="entries"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="panel" role="tabpanel">
+      <div class="card glow">
+        <h2>Your plan</h2>
+        <form id="settingsForm" class="settings_form">
+          <div class="field">
+            <label for="quitDate">Quit date</label>
+            <input id="quitDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="baseline">Cigarettes per day, before quitting</label>
+            <input id="baseline" type="number" min="0" step="1" placeholder="20">
+          </div>
+          <div class="field">
+            <label for="price">Price per pack, in S$</label>
+            <input id="price" type="number" min="0" step="0.01" placeholder="15">
+          </div>
+          <div class="field">
+            <label for="packSize">Cigarettes per pack</label>
+            <input id="packSize" type="number" min="1" step="1" placeholder="20">
+          </div>
+          <div class="field">
+            <label for="support">Support contact, tel or link</label>
+            <input id="support" type="text" placeholder="+65 1234 5678">
+          </div>
+          <button class="btn primary">Save plan</button>
+        </form>
+        <p class="mini">Your data is stored in your browser only.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="slipDialog" class="card glow">
+    <h3>It happened, you are human</h3>
+    <p>No shame. Log the slip, learn the trigger, recommit.</p>
+    <textarea id="slipNote" class="input" placeholder="What led to it"></textarea>
+    <div class="actions">
+      <button id="confirmSlip" class="btn danger">Log slip</button>
+      <button id="cancelSlip" class="btn">Cancel</button>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <p>This is not medical advice. If you have concerns, speak to a healthcare professional.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
