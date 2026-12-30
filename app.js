@@ -239,7 +239,7 @@ function diffHuman(fromIso) {
 
 function computeMoneySaved(profile) {
   if (!profile || !profile.quitDate) return 0;
-  const start = new Date(profile.quitDate);
+  const start = new Date(profile.quitDate + "T00:00:00");
   const now = new Date();
   const days = Math.max(0, Math.floor((now - start) / 86400000));
   if (!profile.packSize || !profile.price) return 0;
@@ -249,7 +249,7 @@ function computeMoneySaved(profile) {
 
 function computeCigsNotSmoked(profile) {
   if (!profile || !profile.quitDate) return 0;
-  const start = new Date(profile.quitDate);
+  const start = new Date(profile.quitDate + "T00:00:00");
   const now = new Date();
   const days = Math.max(0, Math.floor((now - start) / 86400000));
   return profile.baseline * days;
@@ -279,7 +279,7 @@ function badgesFor(days) {
 
 function milestoneItems(profile) {
   if (!profile || !profile.quitDate) return [];
-  const start = new Date(profile.quitDate);
+  const start = new Date(profile.quitDate + "T00:00:00");
   const now = new Date();
   const hours = Math.floor((now - start) / 3600000);
   const days = Math.floor(hours / 24);
@@ -314,7 +314,7 @@ function refresh() {
 
   els.timeSinceQuit.textContent =
     profile && profile.quitDate
-      ? diffHuman(profile.quitDate)
+      ? diffHuman(profile.quitDate + "T00:00:00")
       : "Set your quit date in Settings";
   const money = computeMoneySaved(profile);
   els.moneySaved.textContent = fmt.format(money);
@@ -378,3 +378,9 @@ function escapeHtml(s) {
 // Kick off
 refresh();
 setInterval(refresh, 60 * 1000); // keep timers fresh
+
+{
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  document.getElementById('quitDate').max = today.toISOString().slice(0, 10);
+}
